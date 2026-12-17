@@ -8,12 +8,12 @@ export default defineConfig({
     license: true,
     lib: {
       entry: {
-        index: resolve(__dirname, "src/index.ts"),
-        vite: resolve(__dirname, "src/vite.ts"),
-        router: resolve(__dirname, "src/router.ts"),
-        query: resolve(__dirname, "src/data-fetching.ts"),
-        state: resolve(__dirname, "src/state.ts"),
-        batching: resolve(__dirname, "src/batching.ts"),
+        index: resolve(import.meta.dirname, "src/index.ts"),
+        vite: resolve(import.meta.dirname, "src/vite.ts"),
+        router: resolve(import.meta.dirname, "src/router.ts"),
+        query: resolve(import.meta.dirname, "src/data-fetching.ts"),
+        state: resolve(import.meta.dirname, "src/state.ts"),
+        batching: resolve(import.meta.dirname, "src/batching.ts"),
       },
       name: "NitroJS",
       formats: ["es", "cjs"],

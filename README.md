@@ -10,7 +10,7 @@ A modern React framework that combines the best of SSR and SPA with powerful dat
 - **Same codebase** works in both modes with a simple configuration change
 - **Progressive enhancement** and graceful degradation
 
-### � Advanced Data Fetching
+### 🔍 Advanced Data Fetching
 - **TanStack Query-like API** with familiar developer experience
 - **Automatic caching** with LRU cache and intelligent invalidation
 - **Background refetching** and stale-while-revalidate patterns
@@ -241,10 +241,11 @@ function PostsList() {
 ### Mutations with Optimistic Updates
 
 ```typescript
-import { useMutation, useInvalidateQueries } from 'nitro-js/query';
+import { useMutation, useInvalidateQueries, useQueryClient } from 'nitro-js/query';
 
 function LikeButton({ postId }) {
   const invalidateQueries = useInvalidateQueries();
+  const queryClient = useQueryClient();
   
   const likeMutation = useMutation({
     mutationFn: ({ postId }) => likePost(postId),

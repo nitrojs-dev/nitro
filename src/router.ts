@@ -99,24 +99,16 @@ export function generateRoutes(): RouteObject[] {
 export interface NitroBrowserProps extends DOMRouterOpts {
   manualRoutes?: RouteObject[];
   strictMode?: boolean;
-  /** Enable native browser view transitions on navigation */
-  viewTransitions?: boolean;
 }
 
-export function NitroBrowser({ manualRoutes, strictMode, viewTransitions = true, ...opts }: NitroBrowserProps) {
+export function NitroBrowser({ manualRoutes, strictMode, ...opts }: NitroBrowserProps) {
   const [router, setRouter] = useState<Router$1 | null>(null);
 
   useEffect(() => {
     const routes = manualRoutes || generateRoutes();
     setRouter(createBrowserRouter(routes, { 
       ...opts, 
-      window,
-      // 2025 Standard: Enable native view transitions
-      future: {
-        v7_relativeSplatPath: true,
-        // This tells React Router to use document.startViewTransition
-        v7_viewTransition: viewTransitions 
-      }
+      window
     }));
   }, [manualRoutes]);
 
