@@ -325,6 +325,15 @@ function Counter() {
 
 ## Examples
 
+### Quickstart
+SSR task board using Nitro's Vite plugin, server renderer, and `useSignal` API:
+
+```bash
+cd examples/quickstart
+npm install
+npm run dev
+```
+
 ### SPA Example
 Complete single-page application demonstrating:
 - Client-side routing and navigation

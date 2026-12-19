@@ -1,6 +1,6 @@
 {
   "name": "nitro-tsx",
-  "version": "27.0.0",
+  "version": "27.0.1",
   "description": "A React metaframework with TanStack Query-like data fetching, SSR, and Vite integration",
   "keywords": [
     "react",
@@ -30,65 +30,65 @@
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
-  "types": "./dist/types/index.d.ts",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "import": {
-        "types": "./dist/types/index.d.ts",
+        "types": "./dist/index.d.ts",
         "default": "./dist/index.mjs"
       },
       "require": {
-        "types": "./dist/types/index.d.ts",
+        "types": "./dist/index.d.ts",
         "default": "./dist/index.cjs"
       }
     },
     "./vite": {
       "import": {
-        "types": "./dist/types/vite.d.ts",
+        "types": "./dist/vite.d.ts",
         "default": "./dist/vite.mjs"
       },
       "require": {
-        "types": "./dist/types/vite.d.ts",
+        "types": "./dist/vite.d.ts",
         "default": "./dist/vite.cjs"
       }
     },
     "./router": {
       "import": {
-        "types": "./dist/types/router.d.ts",
+        "types": "./dist/router.d.ts",
         "default": "./dist/router.mjs"
       },
       "require": {
-        "types": "./dist/types/router.d.ts",
+        "types": "./dist/router.d.ts",
         "default": "./dist/router.cjs"
       }
     },
     "./query": {
       "import": {
-        "types": "./dist/types/data-fetching.d.ts",
-        "default": "./dist/data-fetching.mjs"
+        "types": "./dist/query.d.ts",
+        "default": "./dist/query.mjs"
       },
       "require": {
-        "types": "./dist/types/data-fetching.d.ts",
-        "default": "./dist/data-fetching.cjs"
+        "types": "./dist/query.d.ts",
+        "default": "./dist/query.cjs"
       }
     },
     "./state": {
       "import": {
-        "types": "./dist/types/state.d.ts",
+        "types": "./dist/state.d.ts",
         "default": "./dist/state.mjs"
       },
       "require": {
-        "types": "./dist/types/state.d.ts",
+        "types": "./dist/state.d.ts",
         "default": "./dist/state.cjs"
       }
     },
     "./batching": {
       "import": {
-        "types": "./dist/types/batching.d.ts",
+        "types": "./dist/batching.d.ts",
         "default": "./dist/batching.mjs"
       },
       "require": {
-        "types": "./dist/types/batching.d.ts",
+        "types": "./dist/batching.d.ts",
         "default": "./dist/batching.cjs"
       }
     },
@@ -106,7 +106,8 @@
     "test:run": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src --ext .ts,.tsx",
-    "prepublishOnly": "npm run typecheck && npm run build",
+    "typecheck:exports": "tsc --noEmit -p type-tests/tsconfig.json",
+    "prepublishOnly": "npm run typecheck && npm run build && npm run typecheck:exports",
     "postpublish": "echo 'Published successfully! 🎉'"
   },
   "peerDependencies": {
@@ -123,7 +124,6 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
     "lru-cache": "^11.6.0",
     "vite": "^8.4.4",
     "vite-plugin-dts": "^5.1.2",
@@ -133,6 +133,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-router": "^8.5.5",
+    "@vitejs/plugin-react": "^6.3.1",
     "unplugin-swc": "^2.0.0"
   },
   "engines": {
