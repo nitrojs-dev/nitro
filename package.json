@@ -1,6 +1,6 @@
 {
   "name": "nitro-tsx",
-  "version": "27.0.1",
+  "version": "27.0.2",
   "description": "A React metaframework with TanStack Query-like data fetching, SSR, and Vite integration",
   "keywords": [
     "react",
@@ -116,15 +116,12 @@
     "vite": ">=5.0.0"
   },
   "devDependencies": {
-    "@arethetypeswrong/core": "^0.18.5",
     "@remix-run/node-fetch-server": "^1.2.0",
     "@swc/react-compiler": "^1.16.31",
     "@types/bun": "^1.4.5",
-    "@types/lru-cache": "^7.10.10",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "lru-cache": "^11.6.0",
     "vite": "^8.4.4",
     "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2"

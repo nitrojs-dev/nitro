@@ -4,13 +4,13 @@ import { nitro } from "nitro-js/vite";
 export default defineConfig({
   build: {
     rolldownOptions: {
-      input: "src/entry.server.jsx",
+      input: "src/entry.server.tsx",
     },
   },
   plugins: [
     ...nitro({
       ssr: true,
-      handlerPath: "src/entry.server.jsx",
+      handlerPath: "src/entry.server.tsx",
     }),
   ],
 });

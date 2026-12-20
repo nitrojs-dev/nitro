@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, useRef, useContext, createContext, createElement, type ReactNode } from "react";
-import { LRUCache } from "lru-cache";
 import { defer } from "./batching";
 import { useSignal, type Signal } from "./state";
 
@@ -161,6 +160,79 @@ class QueryObserver {
     ) { }
 }
 
+type CacheDisposeReason = "clear" | "delete" | "evict" | "expire" | "set";
+
+class QueryCache<T> {
+    private entries = new Map<string, { value: T; expiresAt: number }>();
+
+    constructor(
+        private readonly maxSize: number,
+        private readonly ttl: number,
+        private readonly dispose: (value: T, reason: CacheDisposeReason) => void
+    ) {
+        if (!Number.isInteger(maxSize) || maxSize < 1) {
+            throw new RangeError("Query cache maxSize must be a positive integer");
+        }
+    }
+
+    get(key: string): T | undefined {
+        const entry = this.entries.get(key);
+        if (!entry) return undefined;
+        if (entry.expiresAt <= Date.now()) {
+            this.deleteEntry(key, "expire");
+            return undefined;
+        }
+
+        this.entries.delete(key);
+        this.entries.set(key, entry);
+        return entry.value;
+    }
+
+    set(key: string, value: T): void {
+        if (this.entries.has(key)) {
+            this.deleteEntry(key, "set");
+        }
+        this.entries.set(key, {
+            value,
+            expiresAt: this.ttl > 0 ? Date.now() + this.ttl : Number.POSITIVE_INFINITY
+        });
+
+        while (this.entries.size > this.maxSize) {
+            const oldestKey = this.entries.keys().next().value;
+            if (oldestKey === undefined) break;
+            this.deleteEntry(oldestKey, "evict");
+        }
+    }
+
+    delete(key: string): boolean {
+        return this.deleteEntry(key, "delete");
+    }
+
+    clear(): void {
+        for (const key of [...this.entries.keys()]) {
+            this.deleteEntry(key, "clear");
+        }
+    }
+
+    *values(): IterableIterator<T> {
+        for (const [key, entry] of [...this.entries]) {
+            if (entry.expiresAt <= Date.now()) {
+                this.deleteEntry(key, "expire");
+                continue;
+            }
+            yield entry.value;
+        }
+    }
+
+    private deleteEntry(key: string, reason: CacheDisposeReason): boolean {
+        const entry = this.entries.get(key);
+        if (!entry) return false;
+        this.entries.delete(key);
+        this.dispose(entry.value, reason);
+        return true;
+    }
+}
+
 /** Query client configuration */
 export interface QueryClientConfig {
     defaultOptions?: {
@@ -175,17 +247,15 @@ export interface QueryClientConfig {
 
 /** Main query client class */
 export class QueryClient {
-    private cache: LRUCache<string, QueryCacheEntry>;
+    private cache: QueryCache<QueryCacheEntry>;
     private defaultOptions: QueryClientConfig['defaultOptions'];
 
     constructor(config: QueryClientConfig = {}) {
-        this.cache = new LRUCache({
-            max: config.cache?.maxSize ?? 1000,
-            ttl: config.cache?.ttl ?? 5 * 60 * 1000,
-            dispose: (entry) => {
-                this.cleanupQuery(entry);
-            }
-        });
+        this.cache = new QueryCache(
+            config.cache?.maxSize ?? 1000,
+            config.cache?.ttl ?? 5 * 60 * 1000,
+            (entry) => this.cleanupQuery(entry)
+        );
 
         this.defaultOptions = config.defaultOptions ?? {};
     }

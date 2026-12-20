@@ -20,7 +20,7 @@ To create the production SSR handler bundle:
 npm run build
 ```
 
-The server entry is `src/entry.server.jsx`, the client hydration entry is
-`src/entry.client.jsx`, and `src/routes.js` defines the shared route table used
+The server entry is `src/entry.server.tsx`, the client hydration entry is
+`src/entry.client.tsx`, and `src/routes.tsx` defines the shared route table used
 by server rendering and browser hydration. The build outputs the SSR handler
 bundle in `dist/entry.server.js`.

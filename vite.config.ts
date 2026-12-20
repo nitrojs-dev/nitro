@@ -33,7 +33,6 @@ export default defineConfig({
         "node:path",
         "node:url",
         "node:fs",
-        "lru-cache",
         "@vitejs/plugin-react",
         "@remix-run/node-fetch-server",
       ],
@@ -73,14 +72,13 @@ export default defineConfig({
       ],
       outDir: "dist/types",
       insertTypesEntry: true,
-      rollupTypes: true,
-      bundledPackages: ["lru-cache"]
+      rollupTypes: true
     })
   ],
 
   // Optimize dependencies
   optimizeDeps: {
-    include: ["react", "react-dom", "lru-cache"],
+    include: ["react", "react-dom"],
     exclude: ["vite"]
   },
 
